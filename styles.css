@@ -1,0 +1,176 @@
+/* ============================================================
+   AI Phishing Detector (Lite) — web app styles
+   Dark, minimal, responsive. The Lite build shows a plain-text
+   verdict (no color-coded banner).
+   ============================================================ */
+
+:root {
+  --bg: #0a0a0f;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e2e8f0;
+  --text-dim: #9ca3af;
+  --accent: #60a5fa;
+  --accent-bg: rgba(96, 165, 250, 0.12);
+  --accent-border: rgba(96, 165, 250, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(96, 165, 250, 0.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.header { margin-bottom: 18px; }
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.lite {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.subtitle { font-size: 14px; color: var(--text-dim); }
+.subtitle strong { color: var(--text); font-weight: 600; }
+
+/* ── Input ──────────────────────────────────────────── */
+.input-wrap { position: relative; }
+
+#input {
+  width: 100%;
+  resize: vertical;
+  min-height: 130px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.6;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#input::placeholder { color: #6b7280; }
+
+#input:focus {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
+}
+
+/* ── Actions ────────────────────────────────────────── */
+.actions { display: flex; gap: 10px; margin-top: 12px; }
+
+.btn {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+.btn-primary {
+  flex: 1;
+  color: #fff;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  border: 1px solid var(--accent-border);
+}
+.btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #4b8ef7, #2f6ef0); }
+
+.btn-secondary {
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.09); color: var(--text); }
+
+/* ── Result (plain text, no color-coded banner) ─────── */
+.result {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 600;
+  white-space: normal;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+/* ── Footer ─────────────────────────────────────────── */
+.footer { margin-top: 18px; text-align: center; }
+
+.upgrade {
+  font-size: 13px;
+  color: var(--text-dim);
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.upgrade a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.upgrade a:hover { text-decoration: underline; }
+
+.privacy {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card { padding: 20px; border-radius: 14px; }
+  .title { font-size: 19px; }
+  .subtitle { font-size: 13px; }
+  .actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { width: 100%; }
+}
